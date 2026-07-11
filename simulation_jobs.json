@@ -1,0 +1,65 @@
+[
+  {
+    "job_id": "JOB-001",
+    "scenario": "Highway braking",
+    "vehicle_id": "VEHICLE-101",
+    "status": "passed",
+    "duration_seconds": 42,
+    "error_message": "",
+    "timestamp": "2026-07-11T14:30:00"
+  },
+  {
+    "job_id": "JOB-002",
+    "scenario": "Pedestrian crossing",
+    "vehicle_id": "VEHICLE-102",
+    "status": "failed",
+    "duration_seconds": 18,
+    "error_message": "Sensor data file missing",
+    "timestamp": "2026-07-11T14:35:00"
+  },
+  {
+    "job_id": "JOB-003",
+    "scenario": "Lane change",
+    "vehicle_id": "VEHICLE-103",
+    "status": "failed",
+    "duration_seconds": 60,
+    "error_message": "Connection timeout",
+    "timestamp": "2026-07-11T14:40:00"
+  },
+  {
+    "job_id": "JOB-004",
+    "scenario": "Urban intersection",
+    "vehicle_id": "VEHICLE-104",
+    "status": "failed",
+    "duration_seconds": 95,
+    "error_message": "Out of memory",
+    "timestamp": "2026-07-11T14:45:00"
+  },
+  {
+    "job_id": "JOB-005",
+    "scenario": "Emergency braking",
+    "vehicle_id": "VEHICLE-105",
+    "status": "failed",
+    "duration_seconds": 37,
+    "error_message": "Assertion failed: stopping distance exceeded",
+    "timestamp": "2026-07-11T14:50:00"
+  },
+  {
+    "job_id": "JOB-006",
+    "scenario": "Parking assistance",
+    "vehicle_id": "VEHICLE-106",
+    "status": "failed",
+    "duration_seconds": 12,
+    "error_message": "Invalid configuration: sensor mode not supported",
+    "timestamp": "2026-07-11T14:55:00"
+  },
+  {
+    "job_id": "JOB-007",
+    "scenario": "Night driving",
+    "vehicle_id": "VEHICLE-107",
+    "status": "failed",
+    "duration_seconds": 48,
+    "error_message": "Unexpected processing error",
+    "timestamp": "2026-07-11T15:00:00"
+  }
+]
