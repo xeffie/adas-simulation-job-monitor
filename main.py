@@ -1,53 +1,52 @@
 import json
+from analyzer import classify_error
+from report import print_failed_job, print_saved_jobs, print_db_summary, print_simulation_summary
+from database import (
+    connect_database,
+    create_table,
+    insert_job,
+    get_all_jobs,
+    count_failed_jobs,
+    count_passed_jobs,
+    get_root_cause_counts)
 
-def classify_error(error_message):
-    error_message = error_message.lower()
-
-    if "missing" in error_message:
-        return "Missing input data"
-
-    elif "timeout" in error_message:
-        return "Infrastructure issue"
-
-    elif "out of memory" in error_message:
-        return "Resource issue"
-
-    elif "assertion failed" in error_message:
-        return "Simulation validation failure"
-
-    elif "invalid configuration" in error_message:
-        return "Configuration issue"
-
-    return "Unknown issue"
-
+print()
 print(">> ADAS Simulation Job Monitor")
 print(">> Program started successfully..")
-print()
 
 with open("simulation_jobs.json", "r", encoding="utf-8") as file:
     simulation_jobs = json.load(file)
+
+connection = connect_database()
+create_table(connection)
+print(">> Database connected successfully.")
+print()
 
 total_jobs = len(simulation_jobs)
 passed_jobs = 0
 failed_jobs = 0
 
 for job in simulation_jobs:
-    if job["status"] == "passed":
+    if job.get("status") == "passed":
         passed_jobs += 1
+        root_cause = "No issue"
 
-    elif job["status"] == "failed":
+    elif job.get("status") == "failed":
         failed_jobs += 1
 
-        root_cause = classify_error(job["error_message"])
+        root_cause = classify_error(job.get("error_message"))
+        print_failed_job(job, root_cause)
 
-        print(">> Failed job found.")
-        print("Job ID:", job["job_id"])
-        print("Scenario:", job["scenario"])
-        print("Error message:", job["error_message"])
-        print("Probable root cause:", root_cause)
-        print()
+    insert_job(connection, job, root_cause)
 
-print(">> Simulation summary")
-print("Total jobs:", total_jobs)
-print("Passed jobs:", passed_jobs)
-print("Failed jobs:", failed_jobs)
+saved_jobs = get_all_jobs(connection)
+print_saved_jobs(saved_jobs)
+print()
+
+failed_jobs_in_db = count_failed_jobs(connection)
+passed_jobs_in_db = count_passed_jobs(connection)
+root_cause_counts = get_root_cause_counts(connection)
+
+print_db_summary(failed_jobs_in_db, passed_jobs_in_db, root_cause_counts)
+print()
+print_simulation_summary(total_jobs, failed_jobs, passed_jobs)
